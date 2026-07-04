@@ -8,7 +8,7 @@ export async function GET(request: Request) {
       client_secret: process.env.GITHUB_CLIENT_SECRET!,
       code: code!,
       redirect_uri: "http://localhost:3000/api/callback",
-    })
+    });
     if (code) {
         const response = await fetch("https://github.com/login/oauth/access_token", {
             method: "POST",
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
         });
         const json = await userData.json();
         console.log(json)
-        redirect("/checkLogin");
+        redirect(`/checkLogin?name=${json.name}`);
     } else {
         redirect("/login")
     }
